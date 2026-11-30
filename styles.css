@@ -1683,3 +1683,15 @@ p, .lede { text-wrap: pretty; }
 .gift-card__p { color: var(--cream); line-height: 1.6; font-size: 15px; margin: 0 0 var(--s-3); }
 .gift-card .btn { margin-top: auto; }
 @media (max-width: 720px) { .gift-grid { grid-template-columns: 1fr; } }
+
+/* Prices: clean sans-serif instead of the italic display face (Marina's request) */
+.hero__price, .modality-card .price, .pricing__price, .ultimate-card__price,
+.home-gem-card__price, .mem-card__price, .plan-card__price {
+  font-family: var(--body); font-style: normal; font-weight: 600; letter-spacing: -0.01em;
+}
+.plan-card__price { font-size: 30px; }
+.mem-card__price { font-size: 22px; }
+.home-gem-card__price { font-size: 18px; }
+.pricing__price { font-size: 24px; }
+.modality-card .price { font-size: 16px; }
+.hero__price { font-size: 20px; }
