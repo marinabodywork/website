@@ -1636,3 +1636,41 @@ p, .lede { text-wrap: pretty; }
 .mx-auto { margin-left: auto; margin-right: auto; }
 .divider { height: 1px; background: var(--line); border: 0; margin: var(--s-5) 0; }
 .section--dark .divider { background: rgba(212,184,150,0.18); }
+
+/* Gift Card: nav highlight + membership-page section */
+.nav__links a.nav__link--gift { color: var(--sand-deep); font-weight: 600; }
+.gift__icon { display: inline-block; color: var(--sand); margin-bottom: var(--s-2); }
+.gift__icon svg { width: 56px; height: 56px; display: block; }
+.gift .h2 { color: var(--sand); }
+.gift__p { max-width: 52ch; margin: var(--s-2) auto 0; color: var(--cream); line-height: 1.7; }
+
+/* Services page: men's massage + Sunday appointments */
+.extra-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-4); margin-top: var(--s-5); align-items: stretch; }
+.extra-card { display: flex; flex-direction: column; align-items: flex-start; padding: var(--s-4); border: 1px solid var(--line); border-radius: var(--r-lg); background: white; }
+.extra-card--sunday { background: var(--forest); border-color: rgba(212, 178, 124, 0.5); color: var(--cream); }
+.extra-card__h { font-family: var(--display); font-size: 28px; line-height: 1.15; color: var(--forest); margin: var(--s-1) 0 var(--s-2); }
+.extra-card--sunday .extra-card__h { color: var(--sand); }
+.extra-card__intro { font-weight: 600; color: var(--forest); line-height: 1.6; margin: 0 0 var(--s-2); }
+.extra-card__p { color: var(--ink-soft); line-height: 1.65; margin: 0 0 var(--s-2); font-size: 15px; }
+.extra-card--sunday .extra-card__p { color: var(--cream); }
+.extra-card__meta { font-weight: 600; color: var(--sand-deep); margin: 0 0 var(--s-3); }
+.extra-card--sunday .extra-card__meta { color: var(--sand); }
+.extra-card .btn { margin-top: auto; }
+@media (max-width: 820px) { .extra-grid { grid-template-columns: 1fr; } }
+.gift__icon { display: block; width: max-content; margin: 0 auto var(--s-2); }
+.extra-grid { align-items: start; }
+
+/* Five nav links: keep labels on one line on mid-width screens */
+.nav__links a, .nav__cta { white-space: nowrap; }
+@media (max-width: 1100px) {
+  .nav__links { display: none; }
+  .nav__cta { display: none; }
+  .hamburger { display: inline-flex; }
+}
+@media (max-width: 1280px) and (min-width: 1101px) {
+  .nav__links { gap: var(--s-3); margin-left: var(--s-3); }
+  .nav__links a { font-size: 14px; }
+  .nav__cta { padding: 0 14px; font-size: 14px; }
+}
+.drawer > * { flex-shrink: 0; }
+.drawer { overflow-y: auto; }

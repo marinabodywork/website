@@ -12,16 +12,16 @@ import { readPage, extractJsonLd, flattenGraph, makeReporter, INDEXABLE_PAGES } 
 const r = makeReporter('check-jsonld');
 
 const EXPECTED_OFFERS = {
-  '#service-corporal': { price: '125', slug: 'SomaticMassageCorporal' },
-  '#service-facial':   { price: '125', slug: 'SomaticMassageFacial' },
+  '#service-corporal': { price: '134', slug: 'SomaticMassageCorporal' },
+  '#service-facial':   { price: '134', slug: 'SomaticMassageFacial' },
   // KSE Sensory Energetics is a flat A$224 (the launch/regular double-pricing was
   // retired). No slug requirement change.
   '#service-sensory':  { price: '224', slug: 'SensoryEnergetics' },
 };
-// Smart Training: #service-pt now carries a single session (A$125) plus the two
+// Smart Training: #service-pt now carries a single session (A$134) plus the two
 // 4-weekly plan totals (Emerald A$428, Diamond A$712). Booking is arranged over
 // WhatsApp, so the offers no longer carry an Acuity slug.
-const EXPECTED_PT_PRICES = ['125', '428', '712'];
+const EXPECTED_PT_PRICES = ['134', '428', '712'];
 
 // Parse and validate per-page.
 const graphs = {};

@@ -30,7 +30,7 @@ const REQUIRED_SLUGS = [
   'bookmassage',
   // 'BookPTlessons' (the PT booking hub) is no longer surfaced. Massage
   // treatments keep their per-service slugs; the Smart Training single session
-  // reuses SinglePTLesson (now priced A$125). The membership/plan checkouts use
+  // reuses SinglePTLesson (now priced A$134). The membership/plan checkouts use
   // the catalog ids below.
   'SomaticMassageCorporal',
   'SomaticMassageFacial',
@@ -40,9 +40,9 @@ const REQUIRED_SLUGS = [
 // Acuity catalog checkout ids surfaced on the site:
 //   2215296 - Smart Training Emerald plan (A$428 / 4 weeks)
 //   2215300 - Smart Training Diamond plan (A$712 / 4 weeks)
-//   2215320 - Massage Emerald membership (A$1,070)
-//   2213845 - Massage Diamond membership (A$1,780)
-const REQUIRED_MEMBERSHIP_IDS = ['2215296', '2215300', '2215320', '2213845'];
+//   2215320 - Massage Emerald membership (A$535 every 5 weeks)
+//   2335131 - Massage Diamond membership (A$980 prepaid, 10 sessions)
+const REQUIRED_MEMBERSHIP_IDS = ['2215296', '2215300', '2215320', '2335131'];
 
 const seenSlugs = new Set();
 const seenMemberships = new Set();
