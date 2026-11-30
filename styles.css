@@ -1674,3 +1674,12 @@ p, .lede { text-wrap: pretty; }
 }
 .drawer > * { flex-shrink: 0; }
 .drawer { overflow-y: auto; }
+
+/* Gift card products */
+.gift-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-3); margin-top: var(--s-4); text-align: left; }
+.gift-card { display: flex; flex-direction: column; align-items: flex-start; padding: var(--s-4); border: 1px solid rgba(212, 178, 124, 0.5); border-radius: var(--r-lg); }
+.gift-card__name { font-family: var(--display); font-size: 26px; line-height: 1.15; color: var(--sand); margin: 0 0 var(--s-1); }
+.gift-card__meta { font-weight: 600; color: var(--sand); margin: 0 0 var(--s-2); }
+.gift-card__p { color: var(--cream); line-height: 1.6; font-size: 15px; margin: 0 0 var(--s-3); }
+.gift-card .btn { margin-top: auto; }
+@media (max-width: 720px) { .gift-grid { grid-template-columns: 1fr; } }

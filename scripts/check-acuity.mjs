@@ -42,7 +42,9 @@ const REQUIRED_SLUGS = [
 //   2215300 - Smart Training Diamond plan (A$712 / 4 weeks)
 //   2215320 - Massage Emerald membership (A$535 every 5 weeks)
 //   2335131 - Massage Diamond membership (A$980 prepaid, 10 sessions)
-const REQUIRED_MEMBERSHIP_IDS = ['2215296', '2215300', '2215320', '2335131'];
+//   2335207 - Massage Gift Card, 60 min (A$134)
+//   2335209 - Sensory Energetics Gift Card (A$224)
+const REQUIRED_MEMBERSHIP_IDS = ['2215296', '2215300', '2215320', '2335131', '2335207', '2335209'];
 
 const seenSlugs = new Set();
 const seenMemberships = new Set();
