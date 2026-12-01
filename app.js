@@ -23,6 +23,9 @@ document.documentElement.classList.add('js-on');
       'nav.bookMassage': 'Book Membership',
       'nav.bookTraining': 'Book One Session',
       'nav.menu': 'Open menu',
+      'modal.label': 'Booking',
+      'modal.close': 'Close',
+      'modal.newtab': 'Open in a new tab ↗',
 
       'mem.hero.label': 'Membership',
       'mem.hero.h1': 'Consistency changes the way your body feels.',
@@ -452,9 +455,9 @@ document.documentElement.classList.add('js-on');
       'tr.plan.emerald.price': 'A$107',
       'tr.plan.emerald.per': 'per session · A$428 every 4 weeks',
       'tr.plan.emerald.f1': '1x per week · 4 sessions every 4 weeks',
-      'tr.plan.emerald.f2': 'Personalised training and individual plan',
-      'tr.plan.emerald.f3': 'Physical assessment included',
-      'tr.plan.emerald.f4': 'Training app access and personalised program',
+      'tr.plan.emerald.f2': 'Same weekday and time each week',
+      'tr.plan.emerald.f3': '2-month minimum',
+      'tr.plan.emerald.f4': 'Live sessions only (no app or physical assessment)',
       'tr.plan.emerald.cta': 'Choose Emerald Plan',
 
       'tr.plan.diamond.name': 'Diamond Plan',
@@ -462,9 +465,9 @@ document.documentElement.classList.add('js-on');
       'tr.plan.diamond.price': 'A$89',
       'tr.plan.diamond.per': 'per session · A$712 every 4 weeks',
       'tr.plan.diamond.f1': '2x per week · 8 sessions every 4 weeks',
-      'tr.plan.diamond.f2': 'Personalised training and individual plan',
-      'tr.plan.diamond.f3': 'Physical assessment included',
-      'tr.plan.diamond.f4': 'Training app access and personalised program',
+      'tr.plan.diamond.f2': 'Same weekdays and times each week',
+      'tr.plan.diamond.f3': '2-month minimum',
+      'tr.plan.diamond.f4': 'Training app (MFIT) programming included',
       'tr.plan.diamond.cta': 'Choose Diamond Plan',
 
       'tr.plan.note': 'Confirm availability with Marina on WhatsApp before you begin. Plans are billed every 4 weeks.',
@@ -534,6 +537,9 @@ document.documentElement.classList.add('js-on');
       'nav.bookMassage': 'Assinar Membership',
       'nav.bookTraining': 'Sessão avulsa',
       'nav.menu': 'Abrir menu',
+      'modal.label': 'Agendamento',
+      'modal.close': 'Fechar',
+      'modal.newtab': 'Abrir em nova aba ↗',
 
       'mem.hero.label': 'Membership',
       'mem.hero.h1': 'A consistência muda a forma como o seu corpo se sente.',
@@ -963,9 +969,9 @@ document.documentElement.classList.add('js-on');
       'tr.plan.emerald.price': 'A$107',
       'tr.plan.emerald.per': 'por sessão · A$428 a cada 4 semanas',
       'tr.plan.emerald.f1': '1x por semana · 4 sessões a cada 4 semanas',
-      'tr.plan.emerald.f2': 'Treino personalizado e plano individual',
-      'tr.plan.emerald.f3': 'Avaliação física incluída',
-      'tr.plan.emerald.f4': 'Acesso ao app de treino e programa personalizado',
+      'tr.plan.emerald.f2': 'Mesmo dia e horário toda semana',
+      'tr.plan.emerald.f3': 'Mínimo de 2 meses',
+      'tr.plan.emerald.f4': 'Somente sessões presenciais (sem app e sem avaliação física)',
       'tr.plan.emerald.cta': 'Escolher o Plano Emerald',
 
       'tr.plan.diamond.name': 'Plano Diamond',
@@ -973,9 +979,9 @@ document.documentElement.classList.add('js-on');
       'tr.plan.diamond.price': 'A$89',
       'tr.plan.diamond.per': 'por sessão · A$712 a cada 4 semanas',
       'tr.plan.diamond.f1': '2x por semana · 8 sessões a cada 4 semanas',
-      'tr.plan.diamond.f2': 'Treino personalizado e plano individual',
-      'tr.plan.diamond.f3': 'Avaliação física incluída',
-      'tr.plan.diamond.f4': 'Acesso ao app de treino e programa personalizado',
+      'tr.plan.diamond.f2': 'Mesmos dias e horários toda semana',
+      'tr.plan.diamond.f3': 'Mínimo de 2 meses',
+      'tr.plan.diamond.f4': 'Programação no app de treino (MFIT) incluída',
       'tr.plan.diamond.cta': 'Escolher o Plano Diamond',
 
       'tr.plan.note': 'Confirme a disponibilidade com a Marina no WhatsApp antes de começar. Os planos são cobrados a cada 4 semanas.',
@@ -1307,6 +1313,67 @@ document.documentElement.classList.add('js-on');
   }
 
   // ─────────────────────────────────────────────
+  // Booking pop-up: opens Acuity links (.acuity-embed-button) in an in-site
+  // iframe overlay. Replaces Acuity's own button script, which Acuity serves
+  // with the wrong content type so browsers refuse to run it. Plain links keep
+  // target="_blank" as the fallback if JS is off or the user middle-clicks.
+  // ─────────────────────────────────────────────
+  function initBookingModal() {
+    let overlay = null, frame = null, newTab = null, closeBtn = null, lastFocus = null;
+    function build() {
+      overlay = document.createElement('div');
+      overlay.className = 'book-modal';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', t('modal.label') || 'Booking');
+      overlay.innerHTML =
+        '<div class="book-modal__panel">' +
+          '<div class="book-modal__bar">' +
+            '<a class="book-modal__newtab" target="_blank" rel="noopener"></a>' +
+            '<button type="button" class="book-modal__close"></button>' +
+          '</div>' +
+          '<iframe class="book-modal__frame" title="Booking" allow="payment"></iframe>' +
+        '</div>';
+      document.body.appendChild(overlay);
+      frame = overlay.querySelector('iframe');
+      newTab = overlay.querySelector('.book-modal__newtab');
+      closeBtn = overlay.querySelector('.book-modal__close');
+      closeBtn.addEventListener('click', close);
+      newTab.addEventListener('click', close);
+      overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    }
+    function open(url) {
+      if (!overlay) build();
+      newTab.textContent = t('modal.newtab') || 'Open in a new tab ↗';
+      closeBtn.textContent = '×';
+      closeBtn.setAttribute('aria-label', t('modal.close') || 'Close');
+      newTab.href = url;
+      frame.src = url;
+      lastFocus = document.activeElement;
+      overlay.classList.add('is-open');
+      document.documentElement.classList.add('book-modal-open');
+      closeBtn.focus();
+    }
+    function close() {
+      if (!overlay) return;
+      overlay.classList.remove('is-open');
+      document.documentElement.classList.remove('book-modal-open');
+      frame.src = 'about:blank';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay && overlay.classList.contains('is-open')) close();
+    });
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest && e.target.closest('a.acuity-embed-button');
+      if (!a || !/^https:\/\/([a-z0-9-]+\.)?(as\.me|acuityscheduling\.com)\//i.test(a.href)) return;
+      e.preventDefault();
+      open(a.href);
+    });
+  }
+
+  // ─────────────────────────────────────────────
   // Boot
   // ─────────────────────────────────────────────
   document.addEventListener('DOMContentLoaded', function () {
@@ -1318,5 +1385,6 @@ document.documentElement.classList.add('js-on');
     initReveal();
     initParallax();
     initMediaReveal();
+    initBookingModal();
   });
 })();

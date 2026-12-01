@@ -27,12 +27,11 @@ for (const page of ALL_PAGES) {
     r.error(`${page}: missing pre-paint lang-pending script in <head>`);
   }
 
-  // Acuity embed (CSS + JS)
-  if (!/embed\.acuityscheduling\.com\/embed\/button\/39322566\.css/.test(head)) {
-    r.error(`${page}: missing Acuity embed CSS link in <head>`);
-  }
-  if (!/embed\.acuityscheduling\.com\/embed\/button\/39322566\.js/.test(head)) {
-    r.error(`${page}: missing Acuity embed JS script in <head>`);
+  // Acuity's own button embed is served as text/html + nosniff, so browsers
+  // refuse it. The site opens bookings with its own pop-up (app.js
+  // initBookingModal); the broken embed must not come back.
+  if (/embed\.acuityscheduling\.com\/embed\/button\//.test(head)) {
+    r.error(`${page}: Acuity button embed is back in <head>; it is blocked by browsers, use app.js initBookingModal instead`);
   }
 
   // app.js with defer
