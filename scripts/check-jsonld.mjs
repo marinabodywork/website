@@ -58,11 +58,13 @@ for (const id of ['#business', '#marina', '#website', '#service-corporal', '#ser
 }
 
 // ── LocalBusiness opening hours (CLAUDE.md §6) ────────────────────────────
-// Massage: Mon/Wed/Fri 13:00-18:00
+// Massage: Mon-Fri 09:30-17:00, Sat 09:00-14:00, Sun 09:00-14:00 (from Acuity, Dec 2026)
 // PT:      Tue/Thu     08:00-18:00
 // PT AM:   Mon/Wed/Fri 08:00-11:00
 const EXPECTED_HOURS = [
-  { days: ['Monday', 'Wednesday', 'Friday'], opens: '13:00', closes: '18:00', label: 'massage afternoons' },
+  { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:30', closes: '17:00', label: 'massage weekdays' },
+  { days: ['Saturday'], opens: '09:00', closes: '14:00', label: 'massage Saturday' },
+  { days: ['Sunday'], opens: '09:00', closes: '14:00', label: 'Sunday Massage' },
   { days: ['Tuesday', 'Thursday'],           opens: '08:00', closes: '18:00', label: 'PT Tue/Thu' },
   { days: ['Monday', 'Wednesday', 'Friday'], opens: '08:00', closes: '11:00', label: 'PT mornings' },
 ];
