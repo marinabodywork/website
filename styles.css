@@ -1704,3 +1704,16 @@ p, .lede { text-wrap: pretty; }
 .treatment-card--gift .treatment-card__meta { color: var(--sand); }
 .treatment-card--gift .treatment-card__short { color: var(--cream); }
 .treatment-card__meta { font-family: var(--body); font-style: normal; font-weight: 600; font-size: 15px; }
+
+/* Phones: buttons wrap instead of pushing the page sideways (long PT labels) */
+@media (max-width: 600px) {
+  .btn:not(.btn--link) { height: auto; min-height: 52px; padding-top: 12px; padding-bottom: 12px; white-space: normal; text-align: center; max-width: 100%; line-height: 1.3; }
+  .btn--lg { padding-left: 22px; padding-right: 22px; font-size: 16px; }
+  .extra-grid > *, .gift-grid > *, .mem-grid > *, .plan-grid > *, .treatments > * { min-width: 0; }
+  .extra-card__h, .extra-card__intro, .gift-card__p, .mem-card__feats li { overflow-wrap: anywhere; }
+}
+@media (max-width: 380px) {
+  .creds { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat { padding: var(--s-2) 4px; min-width: 0; overflow-wrap: anywhere; }
+}
