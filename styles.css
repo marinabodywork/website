@@ -1696,3 +1696,11 @@ p, .lede { text-wrap: pretty; }
 .modality-card .price { font-size: 16px; }
 .hero__price { font-size: 20px; }
 .mem-note { text-align: center; margin: var(--s-4) auto 0; max-width: 60ch; font-size: 14px; color: var(--fog); }
+
+/* Gift Card as the sixth tile in the treatments grid */
+.treatment-card--gift { background: var(--forest); border-color: rgba(212, 178, 124, 0.5); color: var(--cream); }
+.treatment-card--gift .treatment-card__icon { color: var(--sand); }
+.treatment-card--gift .treatment-card__name { color: var(--sand); }
+.treatment-card--gift .treatment-card__meta { color: var(--sand); }
+.treatment-card--gift .treatment-card__short { color: var(--cream); }
+.treatment-card__meta { font-family: var(--body); font-style: normal; font-weight: 600; font-size: 15px; }
