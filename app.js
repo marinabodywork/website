@@ -23,6 +23,9 @@ document.documentElement.classList.add('js-on');
       'nav.bookMassage': 'Book Membership',
       'nav.bookTraining': 'Book One Session',
       'nav.menu': 'Open menu',
+      'modal.label': 'Booking',
+      'modal.close': 'Close',
+      'modal.newtab': 'Open in a new tab ↗',
 
       'mem.hero.label': 'Membership',
       'mem.hero.h1': 'Consistency changes the way your body feels.',
@@ -139,12 +142,16 @@ document.documentElement.classList.add('js-on');
       'home.gem.h2': 'Commit to a rhythm. Pay less every session.',
       'home.gem.sub': 'Two bodywork memberships for men and women. Emerald renews automatically every 5 weeks. Diamond is a prepaid package of 10 sessions.',
       'home.gem.emerald.name': 'Emerald',
-      'home.gem.emerald.meta': '5 sessions · 1×/week · A$107/session · renews every 5 weeks',
+      'home.gem.emerald.meta': '5 sessions · renews every 5 weeks',
       'home.gem.emerald.price': 'A$535 every 5 weeks',
       'home.gem.diamond.name': 'Diamond',
-      'home.gem.diamond.meta': 'Prepaid package · 1×/week · A$98/session · no renewal',
+      'home.gem.diamond.meta': '10 sessions · prepaid, no renewal',
       'home.gem.diamond.price': 'A$980 · 10 sessions',
       'home.gem.cta': 'See the memberships →',
+      'home.gift.label': 'Gift Card',
+      'home.gift.h': 'Give someone you love this experience.',
+      'home.gift.meta': 'Massage A$134 · Sensory Energetics® A$224',
+      'home.gift.cta': 'Choose a gift card →',
 
       // ─── Diagnostic ───
       'diag.label': 'Diagnostic',
@@ -391,28 +398,23 @@ document.documentElement.classList.add('js-on');
       'mas.mtable.diamond.price': 'A$98',
       'mas.mtable.diamond.per': 'per session · A$980 prepaid package',
       'mas.mtable.book': 'Choose this membership',
-      'mas.mtable.freechoice': 'Choose the care your body needs each week. At every session, you are free to select any of the treatments included in your Membership.',
+      'mas.mtable.freechoice': 'For men and women · Monday to Saturday. Full details appear when you choose your membership.',
 
       'mas.gem.emerald.name': 'Emerald',
-      'mas.gem.emerald.dur': '5 sessions · 1 session per week',
-      'mas.gem.emerald.sessions': 'Renews automatically every 5 weeks',
-      'mas.gem.emerald.worth': 'Save A$135 vs single sessions',
-      'mas.gem.emerald.who': 'For men and women',
-      'mas.gem.emerald.services': '4 treatments (Sensory Energetics not included)',
+      'mas.gem.emerald.dur': '5 sessions · 1 per week',
+      'mas.gem.emerald.sessions': 'Renews every 5 weeks',
+      'mas.gem.emerald.worth': 'Save A$135',
+      'mas.gem.emerald.services': '4 treatments, Sensory Energetics® not included',
       'mas.gem.diamond.name': 'Diamond',
-      'mas.gem.diamond.dur': 'Prepaid package of 10 sessions · 1 per week',
-      'mas.gem.diamond.sessions': 'One payment, no automatic renewal',
-      'mas.gem.diamond.worth': 'Save A$360 to A$1,260 vs single sessions',
-      'mas.gem.diamond.who': 'For men and women',
-      'mas.gem.diamond.services': 'All 5 techniques, including Sensory Energetics',
+      'mas.gem.diamond.dur': '10 sessions · 1 per week',
+      'mas.gem.diamond.sessions': 'One payment, no renewal',
+      'mas.gem.diamond.worth': 'Save up to A$1,260',
+      'mas.gem.diamond.services': 'All 5 treatments, including Sensory Energetics®',
       'mas.gem.benefits.h': 'Member benefits',
       'mas.gem.benefits.b1': 'Priority booking',
       'mas.gem.benefits.b2': 'Exclusive member rates',
       'mas.gem.benefits.b3': 'Personalised treatment journey',
       'mas.gem.benefits.b4': 'Exclusive offers and gifts',
-      'mas.gem.note.label': 'Important',
-      'mas.gem.note.1': 'Emerald renews automatically every 5 weeks. Diamond is a one-time payment for 10 sessions and does not renew.',
-      'mas.gem.note.2': 'Appointments are available Monday to Saturday, subject to availability.',
       'mas.gem.scarcity': 'Limited memberships available.',
 
       'mas.faq.h2': 'Massage-specific questions.',
@@ -452,9 +454,9 @@ document.documentElement.classList.add('js-on');
       'tr.plan.emerald.price': 'A$107',
       'tr.plan.emerald.per': 'per session · A$428 every 4 weeks',
       'tr.plan.emerald.f1': '1x per week · 4 sessions every 4 weeks',
-      'tr.plan.emerald.f2': 'Personalised training and individual plan',
-      'tr.plan.emerald.f3': 'Physical assessment included',
-      'tr.plan.emerald.f4': 'Training app access and personalised program',
+      'tr.plan.emerald.f2': 'Same weekday and time each week',
+      'tr.plan.emerald.f3': '2-month minimum',
+      'tr.plan.emerald.f4': 'Live sessions only (no app or physical assessment)',
       'tr.plan.emerald.cta': 'Choose Emerald Plan',
 
       'tr.plan.diamond.name': 'Diamond Plan',
@@ -462,9 +464,9 @@ document.documentElement.classList.add('js-on');
       'tr.plan.diamond.price': 'A$89',
       'tr.plan.diamond.per': 'per session · A$712 every 4 weeks',
       'tr.plan.diamond.f1': '2x per week · 8 sessions every 4 weeks',
-      'tr.plan.diamond.f2': 'Personalised training and individual plan',
-      'tr.plan.diamond.f3': 'Physical assessment included',
-      'tr.plan.diamond.f4': 'Training app access and personalised program',
+      'tr.plan.diamond.f2': 'Same weekdays and times each week',
+      'tr.plan.diamond.f3': '2-month minimum',
+      'tr.plan.diamond.f4': 'Training app (MFIT) programming included',
       'tr.plan.diamond.cta': 'Choose Diamond Plan',
 
       'tr.plan.note': 'Confirm availability with Marina on WhatsApp before you begin. Plans are billed every 4 weeks.',
@@ -534,6 +536,9 @@ document.documentElement.classList.add('js-on');
       'nav.bookMassage': 'Assinar Membership',
       'nav.bookTraining': 'Sessão avulsa',
       'nav.menu': 'Abrir menu',
+      'modal.label': 'Agendamento',
+      'modal.close': 'Fechar',
+      'modal.newtab': 'Abrir em nova aba ↗',
 
       'mem.hero.label': 'Membership',
       'mem.hero.h1': 'A consistência muda a forma como o seu corpo se sente.',
@@ -650,12 +655,16 @@ document.documentElement.classList.add('js-on');
       'home.gem.h2': 'Assuma um ritmo. Pague menos por sessão.',
       'home.gem.sub': 'Dois memberships de bodywork para homens e mulheres. O Emerald renova automaticamente a cada 5 semanas. O Diamond é um pacote pré-pago de 10 sessões.',
       'home.gem.emerald.name': 'Emerald',
-      'home.gem.emerald.meta': '5 sessões · 1×/semana · A$107/sessão · renova a cada 5 semanas',
+      'home.gem.emerald.meta': '5 sessões · renova a cada 5 semanas',
       'home.gem.emerald.price': 'A$535 a cada 5 semanas',
       'home.gem.diamond.name': 'Diamond',
-      'home.gem.diamond.meta': 'Pacote pré-pago · 1×/semana · A$98/sessão · sem renovação',
+      'home.gem.diamond.meta': '10 sessões · pré-pago, sem renovação',
       'home.gem.diamond.price': 'A$980 · 10 sessões',
       'home.gem.cta': 'Ver as memberships →',
+      'home.gift.label': 'Gift Card',
+      'home.gift.h': 'Presenteie alguém que você ama com essa experiência.',
+      'home.gift.meta': 'Massagem A$134 · Sensory Energetics® A$224',
+      'home.gift.cta': 'Escolher gift card →',
 
       // Diagnostic
       'diag.label': 'Diagnóstico',
@@ -902,28 +911,23 @@ document.documentElement.classList.add('js-on');
       'mas.mtable.diamond.price': 'A$98',
       'mas.mtable.diamond.per': 'por sessão · pacote pré-pago de A$980',
       'mas.mtable.book': 'Escolher esta membership',
-      'mas.mtable.freechoice': 'Escolha o cuidado que o seu corpo precisa em cada semana. Em cada sessão, você pode selecionar livremente uma das técnicas incluídas no seu Membership.',
+      'mas.mtable.freechoice': 'Para homens e mulheres · segunda a sábado. Todos os detalhes aparecem quando você escolhe o seu membership.',
 
       'mas.gem.emerald.name': 'Emerald',
-      'mas.gem.emerald.dur': '5 sessões · 1 sessão por semana',
-      'mas.gem.emerald.sessions': 'Renova automaticamente a cada 5 semanas',
-      'mas.gem.emerald.worth': 'Economia de A$135 em relação às sessões avulsas',
-      'mas.gem.emerald.who': 'Para homens e mulheres',
-      'mas.gem.emerald.services': '4 tratamentos (Sensory Energetics não incluído)',
+      'mas.gem.emerald.dur': '5 sessões · 1 por semana',
+      'mas.gem.emerald.sessions': 'Renova a cada 5 semanas',
+      'mas.gem.emerald.worth': 'Economize A$135',
+      'mas.gem.emerald.services': '4 tratamentos, sem Sensory Energetics®',
       'mas.gem.diamond.name': 'Diamond',
-      'mas.gem.diamond.dur': 'Pacote pré-pago de 10 sessões · 1 por semana',
-      'mas.gem.diamond.sessions': 'Pagamento único, sem renovação automática',
-      'mas.gem.diamond.worth': 'Economia de A$360 a A$1,260 em relação às sessões avulsas',
-      'mas.gem.diamond.who': 'Para homens e mulheres',
-      'mas.gem.diamond.services': 'Todas as 5 técnicas, incluindo Sensory Energetics',
+      'mas.gem.diamond.dur': '10 sessões · 1 por semana',
+      'mas.gem.diamond.sessions': 'Pagamento único, sem renovação',
+      'mas.gem.diamond.worth': 'Economize até A$1,260',
+      'mas.gem.diamond.services': 'Os 5 tratamentos, incluindo Sensory Energetics®',
       'mas.gem.benefits.h': 'Benefícios de membro',
       'mas.gem.benefits.b1': 'Reserva prioritária',
       'mas.gem.benefits.b2': 'Valores exclusivos de membro',
       'mas.gem.benefits.b3': 'Jornada de tratamento personalizada',
       'mas.gem.benefits.b4': 'Ofertas e presentes exclusivos',
-      'mas.gem.note.label': 'Importante',
-      'mas.gem.note.1': 'O Emerald renova automaticamente a cada 5 semanas. O Diamond é um pagamento único por 10 sessões e não renova.',
-      'mas.gem.note.2': 'Os atendimentos são de segunda a sábado, conforme disponibilidade.',
       'mas.gem.scarcity': 'Vagas limitadas.',
 
       'mas.faq.h2': 'Perguntas específicas sobre massagem.',
@@ -963,9 +967,9 @@ document.documentElement.classList.add('js-on');
       'tr.plan.emerald.price': 'A$107',
       'tr.plan.emerald.per': 'por sessão · A$428 a cada 4 semanas',
       'tr.plan.emerald.f1': '1x por semana · 4 sessões a cada 4 semanas',
-      'tr.plan.emerald.f2': 'Treino personalizado e plano individual',
-      'tr.plan.emerald.f3': 'Avaliação física incluída',
-      'tr.plan.emerald.f4': 'Acesso ao app de treino e programa personalizado',
+      'tr.plan.emerald.f2': 'Mesmo dia e horário toda semana',
+      'tr.plan.emerald.f3': 'Mínimo de 2 meses',
+      'tr.plan.emerald.f4': 'Somente sessões presenciais (sem app e sem avaliação física)',
       'tr.plan.emerald.cta': 'Escolher o Plano Emerald',
 
       'tr.plan.diamond.name': 'Plano Diamond',
@@ -973,9 +977,9 @@ document.documentElement.classList.add('js-on');
       'tr.plan.diamond.price': 'A$89',
       'tr.plan.diamond.per': 'por sessão · A$712 a cada 4 semanas',
       'tr.plan.diamond.f1': '2x por semana · 8 sessões a cada 4 semanas',
-      'tr.plan.diamond.f2': 'Treino personalizado e plano individual',
-      'tr.plan.diamond.f3': 'Avaliação física incluída',
-      'tr.plan.diamond.f4': 'Acesso ao app de treino e programa personalizado',
+      'tr.plan.diamond.f2': 'Mesmos dias e horários toda semana',
+      'tr.plan.diamond.f3': 'Mínimo de 2 meses',
+      'tr.plan.diamond.f4': 'Programação no app de treino (MFIT) incluída',
       'tr.plan.diamond.cta': 'Escolher o Plano Diamond',
 
       'tr.plan.note': 'Confirme a disponibilidade com a Marina no WhatsApp antes de começar. Os planos são cobrados a cada 4 semanas.',
@@ -1306,6 +1310,68 @@ document.documentElement.classList.add('js-on');
     });
   }
 
+
+  // ─────────────────────────────────────────────
+  // Booking pop-up: opens Acuity links (.acuity-embed-button) in an in-site
+  // iframe overlay. Replaces Acuity's own button script, which Acuity serves
+  // with the wrong content type so browsers refuse to run it. Plain links keep
+  // target="_blank" as the fallback if JS is off or the user middle-clicks.
+  // ─────────────────────────────────────────────
+  function initBookingModal() {
+    let overlay = null, frame = null, newTab = null, closeBtn = null, lastFocus = null;
+    function build() {
+      overlay = document.createElement('div');
+      overlay.className = 'book-modal';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', t('modal.label') || 'Booking');
+      overlay.innerHTML =
+        '<div class="book-modal__panel">' +
+          '<div class="book-modal__bar">' +
+            '<a class="book-modal__newtab" target="_blank" rel="noopener"></a>' +
+            '<button type="button" class="book-modal__close"></button>' +
+          '</div>' +
+          '<iframe class="book-modal__frame" title="Booking" allow="payment"></iframe>' +
+        '</div>';
+      document.body.appendChild(overlay);
+      frame = overlay.querySelector('iframe');
+      newTab = overlay.querySelector('.book-modal__newtab');
+      closeBtn = overlay.querySelector('.book-modal__close');
+      closeBtn.addEventListener('click', close);
+      newTab.addEventListener('click', close);
+      overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    }
+    function open(url) {
+      if (!overlay) build();
+      newTab.textContent = t('modal.newtab') || 'Open in a new tab ↗';
+      closeBtn.textContent = '×';
+      closeBtn.setAttribute('aria-label', t('modal.close') || 'Close');
+      newTab.href = url;
+      frame.src = url;
+      lastFocus = document.activeElement;
+      overlay.classList.add('is-open');
+      document.documentElement.classList.add('book-modal-open');
+      closeBtn.focus();
+    }
+    function close() {
+      if (!overlay) return;
+      overlay.classList.remove('is-open');
+      document.documentElement.classList.remove('book-modal-open');
+      frame.src = 'about:blank';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay && overlay.classList.contains('is-open')) close();
+    });
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest && e.target.closest('a.acuity-embed-button');
+      if (!a || !/^https:\/\/([a-z0-9-]+\.)?(as\.me|acuityscheduling\.com)\//i.test(a.href)) return;
+      e.preventDefault();
+      open(a.href);
+    });
+  }
+
   // ─────────────────────────────────────────────
   // Boot
   // ─────────────────────────────────────────────
@@ -1318,5 +1384,6 @@ document.documentElement.classList.add('js-on');
     initReveal();
     initParallax();
     initMediaReveal();
+    initBookingModal();
   });
 })();

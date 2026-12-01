@@ -89,6 +89,8 @@ Every booking CTA on the site that points to an Acuity URL carries class `acuity
 
 **Gift Card.** Fifth nav item (`nav.gift`, `.nav__link--gift`) in nav, drawer and footer on every page, linking to `membership.html#gift-card` (keys `mem.gift.*`). The section shows two `.gift-card` products sold through the Acuity catalog (`acuity-embed-button`): Massage Gift Card 60 min A$134 (id `2335207`) and Sensory Energetics® Gift Card A$224 (id `2335209`). Keys `mem.gift.{massage,sensory}.*`. With five links the desktop nav collapses to the hamburger at 1100px (was 900px).
 
+**Booking pop-up (Dec 2026).** Acuity's own button embed (`embed.acuityscheduling.com/embed/button/39322566.{js,css}`) is served as `text/html` with `nosniff`, so browsers refuse it. It was removed from every `<head>`; `check-head` now fails if it comes back. `app.js` `initBookingModal()` intercepts left-clicks on `a.acuity-embed-button` pointing at `as.me` / `acuityscheduling.com` and opens the URL in an in-site iframe overlay (`.book-modal`, keys `modal.*`, with an "Open in a new tab" link). Keep `target="_blank"` on those links as the no-JS fallback. Smart Training plan bullets mirror the Acuity catalog: Emerald live sessions only (no app, no assessment), Diamond MFIT included (no assessment), both 2-month minimum.
+
 | Service | URL slug |
 |---|---|
 | Massage hub | `marinaribeirobodywork.as.me/bookmassage` |

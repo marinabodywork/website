@@ -1717,3 +1717,34 @@ p, .lede { text-wrap: pretty; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat { padding: var(--s-2) 4px; min-width: 0; overflow-wrap: anywhere; }
 }
+
+/* Home: Gift Card banner under the memberships */
+.home-gift { display: flex; align-items: center; gap: var(--s-3); max-width: 760px; margin: var(--s-5) auto 0; padding: var(--s-3) var(--s-4); background: var(--forest); color: var(--cream); border: 1px solid rgba(212, 178, 124, 0.5); border-radius: var(--r-lg); text-decoration: none; transition: transform var(--t-fast), box-shadow var(--t-fast); }
+.home-gift:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.home-gift__icon { color: var(--sand); flex-shrink: 0; }
+.home-gift__icon svg { width: 40px; height: 40px; display: block; }
+.home-gift__text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.home-gift__label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: var(--sand); }
+.home-gift__h { font-family: var(--display); font-size: 24px; line-height: 1.2; color: var(--cream); }
+.home-gift__meta { font-size: 14px; font-weight: 600; color: var(--sand); }
+.home-gift__cta { flex-shrink: 0; background: var(--sand); color: var(--forest); border-radius: 999px; padding: 12px 22px; font-weight: 500; white-space: nowrap; }
+@media (max-width: 640px) {
+  .home-gift { flex-direction: column; align-items: flex-start; }
+  .home-gift__cta { white-space: normal; }
+}
+.extra-card__more { margin-top: var(--s-2); align-self: stretch; }
+.extra-card__more .extra-card__p { margin-top: var(--s-2); }
+
+/* In-site booking pop-up (app.js initBookingModal) */
+.book-modal { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(16, 28, 23, 0.72); }
+.book-modal.is-open { display: flex; }
+.book-modal__panel { display: flex; flex-direction: column; width: min(960px, 100%); height: min(860px, 100%); background: #fff; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-lift); }
+.book-modal__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); padding: 8px 12px 8px 20px; background: var(--forest); }
+.book-modal__newtab { font-size: 14px; color: var(--sand); text-decoration: underline; text-underline-offset: 3px; }
+.book-modal__close { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--sand); color: var(--forest); font-size: 26px; line-height: 1; cursor: pointer; }
+.book-modal__frame { flex: 1; width: 100%; border: 0; background: #fff; }
+html.book-modal-open, html.book-modal-open body { overflow: hidden; }
+@media (max-width: 640px) {
+  .book-modal { padding: 0; }
+  .book-modal__panel { width: 100%; height: 100%; border-radius: 0; }
+}
