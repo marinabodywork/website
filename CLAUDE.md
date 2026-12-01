@@ -85,6 +85,10 @@ Every booking CTA on the site that points to an Acuity URL carries class `acuity
 
 **Pricing principle: every visible total is "cabalistic"** — its digits sum to 8. Examples: 116→1+1+6=8, 107→1+0+7=8, 224→2+2+4=8, 404→4+0+4=8, 710→7+1+0=8, 1007→1+0+0+7=8, 125→1+2+5=8. Per-session display rates derived by dividing the total (e.g. A$101 / A$88.75 / A$83.92 for PT plans) don't need to sum to 8 — only the headline prices do. When changing prices, preserve this rule. Marina cares about it.
 
+**Current pricing (Dec 2026, supersedes older figures elsewhere in this doc).** Single sessions A$134 (massage treatments + Smart Training single; Sensory stays A$224). Men's Therapeutic Massage A$170 (Acuity `?appointmentType=101046591`) and Sunday Massage A$170 (`?appointmentType=101047481`), both shown as `.extra-card` blocks under the treatments grid on `massage.html` (keys `mas.men.*`, `mas.sun.*`). Bodywork memberships, both still called "Membership": **Emerald** 5 sessions, A$535 every 5 weeks, auto-renews, 4 treatments (no Sensory), catalog id `2215320`; **Diamond** prepaid package of 10 sessions, A$980 one-time payment, no renewal, all 5 treatments, catalog id `2335131`. Both for men and women, Monday to Saturday. Copy mirrors Marina's Acuity catalog descriptions. The old freeze / 12-week validity / 2-person sharing / bank-transfer rules and the home "Weekly membership" option were removed. 535 and 980 do not sum to 8 and are registered as Marina-approved exceptions in `check-pricing.mjs`.
+
+**Gift Card.** Fifth nav item (`nav.gift`, `.nav__link--gift`) in nav, drawer and footer on every page, linking to `membership.html#gift-card` (keys `mem.gift.*`). The section shows two `.gift-card` products sold through the Acuity catalog (`acuity-embed-button`): Massage Gift Card 60 min A$134 (id `2335207`) and Sensory Energetics® Gift Card A$224 (id `2335209`). Keys `mem.gift.{massage,sensory}.*`. With five links the desktop nav collapses to the hamburger at 1100px (was 900px).
+
 | Service | URL slug |
 |---|---|
 | Massage hub | `marinaribeirobodywork.as.me/bookmassage` |

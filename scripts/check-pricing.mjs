@@ -2,7 +2,7 @@
 // Pricing invariants (CLAUDE.md §3):
 //   1. "Cabalistic" headline prices - every charged total's digits sum to 8.
 //   2. Each headline price appears in the i18n table and the expected page(s).
-//   3. Marina-set exceptions (89 / 178 / 428 / 712 / 1780) are intentional and
+//   3. Marina-set exceptions (98 / 535 / 980 / 428 / 712) are intentional and
 //      deliberately NOT required to sum to 8.
 //   4. Smart Training and massage-membership plan totals derive cleanly from
 //      their per-session rate × session count.
@@ -16,16 +16,17 @@ const digitsum = (n) => String(n).replace(/\D/g, '').split('').reduce((a, c) => 
 // Headline (charged) prices. Every one MUST be cabalistic.
 // Each entry says where the price token must appear in the EN markup or i18n table.
 const HEADLINE_PRICES = [
-  { price: 125,  label: 'Massage single session + Smart Training single session', mustAppearIn: ['massage.html', 'index.html', 'training.html', 'method.html'] },
+  { price: 134,  label: 'Massage single session + Smart Training single session', mustAppearIn: ['massage.html', 'index.html', 'training.html', 'method.html'] },
   { price: 107,  label: 'Emerald per-session (bodywork + Smart Training)',        mustAppearIn: ['massage.html', 'training.html'] },
   { price: 224,  label: 'KSE Sensory Energetics',                                 mustAppearIn: ['massage.html', 'method.html'] },
-  { price: 1070, label: 'Emerald bodywork membership total (10 sessions)',        mustAppearIn: ['massage.html'] },
+  { price: 170,  label: "Men's Therapeutic Massage + Sunday Massage",             mustAppearIn: ['massage.html'] },
 ];
 
 // Intentional exceptions to the cabalistic rule, kept at Marina's request. These
 // come straight from Marina's membership cards and are deliberately NOT in
 // HEADLINE_PRICES, so the cabalistic assertion does not flag them:
-//   - Bodywork Diamond pack:  A$89/session · A$178/week · A$1,780 total
+//   - Bodywork Emerald:       A$535 every 5 weeks (5 sessions)
+//   - Bodywork Diamond pack:  A$98/session · A$980 prepaid (10 sessions)
 //   - Smart Training Emerald: A$107/session · A$428 every 4 weeks
 //   - Smart Training Diamond: A$89/session  · A$712 every 4 weeks
 // Do not "fix" these figures without confirming with Marina first.
@@ -35,8 +36,8 @@ const HEADLINE_PRICES = [
 const DERIVED_TOTALS = [
   { price: 428,  label: 'Smart Training Emerald 4-week cycle (A$107 × 4)', rate: 107, count: 4,  mustAppearIn: ['training.html'] },
   { price: 712,  label: 'Smart Training Diamond 4-week cycle (A$89 × 8)',  rate: 89,  count: 8,  mustAppearIn: ['training.html'] },
-  { price: 1070, label: 'Bodywork Emerald total (A$107 × 10)',            rate: 107, count: 10, mustAppearIn: ['massage.html'] },
-  { price: 1780, label: 'Bodywork Diamond total (A$89 × 20)',             rate: 89,  count: 20, mustAppearIn: ['massage.html'] },
+  { price: 535,  label: 'Bodywork Emerald 5-week cycle (A$107 × 5)',      rate: 107, count: 5,  mustAppearIn: ['massage.html', 'membership.html'] },
+  { price: 980,  label: 'Bodywork Diamond prepaid pack (A$98 × 10)',      rate: 98,  count: 10, mustAppearIn: ['massage.html', 'membership.html'] },
 ];
 
 // ── 1. Cabalistic invariant on every headline price ─────────────────────────
